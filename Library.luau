@@ -8176,7 +8176,7 @@ do
 			local Parent = Self.Items["Content"]
 
 			local Divider = Library:Create("Frame", {
-				Name = "\\0",
+				Name = "\0",
 				Parent = Parent.Instance,
 				Size = UDim2.new(1, -2, 0, 1),
 				BorderSizePixel = 0,
