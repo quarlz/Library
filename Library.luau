@@ -8172,6 +8172,20 @@ do
 			return setmetatable(Dropdown, Library)
 		end
 
+		Library.Divider = function(Self)
+			local Parent = Self.Items["Content"]
+
+			local Divider = Library:Create("Frame", {
+				Name = "\\0",
+				Parent = Parent.Instance,
+				Size = UDim2.new(1, -2, 0, 1),
+				BorderSizePixel = 0,
+				BackgroundColor3 = Library.Theme["Outline 1"]
+			}):AddToTheme({BackgroundColor3 = "Outline 1"})
+
+			return Divider
+		end
+
 		Library.Label = function(Self, Params)
 			Params = Params or { }
 
