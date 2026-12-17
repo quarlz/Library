@@ -7486,7 +7486,7 @@ do
 				Page = Self.Page,
 				Section = Self,
 
-				Value = { },
+				Value = nil,
 				Options = { },
 				IsOpen = false,
 				Items = { }
@@ -7864,7 +7864,7 @@ do
 						return
 					end
 
-					Dropdown.Value = Value
+					Dropdown.Value = #Value > 0 and Value or nil
 
 					for Index, Value in Value do
 						local OptionData = Dropdown.Options[Value]
@@ -7875,8 +7875,8 @@ do
 						end
 					end
 
-					Flags[Dropdown.Flag] = Value
-					Items["Value"].Instance.Text = table.concat(Value, ", ")
+					Flags[Dropdown.Flag] = Dropdown.Value
+					Items["Value"].Instance.Text = Dropdown.Value and table.concat(Dropdown.Value, ", ") or "....."
 				else
 					if not Dropdown.Options[Value] then
 						return
@@ -7969,6 +7969,8 @@ do
 					OptionData.IsSelected = not OptionData.IsSelected
 
 					if Dropdown.Multi then
+						Dropdown.Value = Dropdown.Value or { }
+
 						local Index = table.find(Dropdown.Value, OptionData.Name)
 
 						if Index then
@@ -7979,9 +7981,13 @@ do
 
 						OptionData:ToggleState(Index and "Inactive" or "Active")
 
+						if #Dropdown.Value == 0 then
+							Dropdown.Value = nil
+						end
+
 						Flags[Dropdown.Flag] = Dropdown.Value
 
-						local TextFormat = #Dropdown.Value > 0 and table.concat(Dropdown.Value, ", ") or "....."
+						local TextFormat = Dropdown.Value and table.concat(Dropdown.Value, ", ") or "....."
 						Items["Value"].Instance.Text = TextFormat
 					else
 						if OptionData.IsSelected then
